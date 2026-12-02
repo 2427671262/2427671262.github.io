@@ -1,0 +1,21 @@
+# ZHENG 作品集 · 安全响应头（Cloudflare Pages _headers）
+# 文档：https://developers.cloudflare.com/pages/configuration/headers/
+# 该文件位于 public/，静态导出时会自动复制到 out/ 根目录。
+
+/*
+  # 禁止被 iframe 套壳嵌入
+  X-Frame-Options: DENY
+  # 内容安全策略：资源只允许来自本站；禁止外部框架嵌入
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; connect-src 'self'
+  # 关闭无关硬件权限
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  # 跳转外链时不泄露完整地址
+  Referrer-Policy: strict-origin-when-cross-origin
+  # 禁止浏览器猜测文件类型
+  X-Content-Type-Options: nosniff
+  # 强制 HTTPS（站点已通过 HTTPS 提供服务时生效）
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+# 作品图片缓存策略（防盗链由 functions/images/_middleware.js 或 Cloudflare 规则兜底）
+/images/*
+  Cache-Control: public, max-age=3600, must-revalidate
